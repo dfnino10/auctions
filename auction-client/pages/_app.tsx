@@ -5,7 +5,7 @@ import { ApolloClient, InMemoryCache } from "@apollo/client";
 import { ApolloProvider } from "@apollo/client";
 
 const client = new ApolloClient({
-  uri: "https://events-api.fly.dev/api",
+  uri: "http://localhost:4000/api",
   cache: new InMemoryCache(),
 });
 
