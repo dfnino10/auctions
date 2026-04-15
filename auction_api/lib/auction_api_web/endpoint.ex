@@ -1,5 +1,6 @@
 defmodule AuctionApiWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :auction_api
+  use Absinthe.Phoenix.Endpoint
 
   # The session will be stored in the cookie and signed,
   # this means its contents can be read but not tampered with.
@@ -10,6 +11,13 @@ defmodule AuctionApiWeb.Endpoint do
     signing_salt: "dMBfDqIA",
     same_site: "Lax"
   ]
+
+  socket "/socket", AuctionApiWeb.UserSocket,
+    websocket: [check_origin: false],
+    longpoll: false
+
+  socket "/api/graphql-ws", AuctionApiWeb.GraphqlWsSocket,
+    websocket: [path: "", subprotocols: ["graphql-transport-ws"]]
 
   socket "/live", Phoenix.LiveView.Socket,
     websocket: [connect_info: [session: @session_options]],

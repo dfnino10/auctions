@@ -35,3 +35,9 @@ auction_api-*.tar
 npm-debug.log
 /assets/node_modules/
 
+# Ignore .env file
+.env
+
+
+# Ignore all DS_Store files
+*.DS_Store

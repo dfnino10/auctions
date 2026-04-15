@@ -14,10 +14,12 @@ defmodule AuctionApi.Application do
       {Phoenix.PubSub, name: AuctionApi.PubSub},
       # Start the Finch HTTP client for sending emails
       {Finch, name: AuctionApi.Finch},
-      # Start a worker by calling: AuctionApi.Worker.start_link(arg)
-      # {AuctionApi.Worker, arg},
+      # Auction process infrastructure
+      {DynamicSupervisor, name: AuctionApi.Auction.Supervisor, strategy: :one_for_one},
       # Start to serve requests, typically the last entry
-      AuctionApiWeb.Endpoint
+      AuctionApiWeb.Endpoint,
+      # Absinthe subscription infrastructure (must be after Endpoint)
+      {Absinthe.Subscription, AuctionApiWeb.Endpoint}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
